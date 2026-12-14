@@ -1,0 +1,41 @@
+# 事件判定规则（覃昀哲维护，阈值 D5 后定稿）
+
+依据：7 条异常实例里，俯身探入 3 条**门都开着**，跨越护栏 4 条**门都没开**。
+所以「门未开却有人通过」是跨越型的强规则；探入型门开着，只能靠骨架/遮挡动作判断。
+
+version: 0.1
+
+rules:
+  - name: climb_door_closed
+    when:
+      door_open: false        # 门未开（检测确认关闭）
+      pass: true              # 人已进入内侧（轨迹穿过通道线）
+    label: climb
+    weight: 1.0
+    enabled: true
+    requires_door_state: true
+    note: "跨越型强规则；门状态检测准确率 D5 抽检 ≥80% 才启用"
+
+  - name: climb_rail_cross
+    when:
+      ankle_over_rail: true   # 踝/膝关键点越过护栏高度
+      wait_time_lt: 0.5       # 闸机前几乎没有停留
+    label: climb
+    weight: 0.9
+    enabled: true
+    note: "门状态不可靠时的主力证据：直接看腿有没有跨过护栏"
+
+  - name: reach_in_action
+    when:
+      skeleton_score_gte: 0.6 # 骨架模型给的异常分数
+      pass: true
+    label: reach_in
+    weight: 0.8
+    enabled: true
+    note: "探入型门是开的，门状态没有判别力，必须靠动作"
+
+fusion:
+  method: weighted_vote
+  threshold: 0.5
+  fp_budget_per_10min: 2      # 误报预算：每 10 分钟不超过 2 次
+  normal_reference: "门开 + 停留 1–2 s + 正面通过 + 骨架正常"
