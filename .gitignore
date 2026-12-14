@@ -34,3 +34,6 @@ desktop.ini
 # 临时目录（pip / 测试）
 _tmp/
 _pip_tmp/
+
+# ultralytics 运行配置
+.ultralytics/
