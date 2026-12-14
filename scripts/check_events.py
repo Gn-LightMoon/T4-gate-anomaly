@@ -27,8 +27,9 @@ def main(path: str) -> int:
     errors: list[str] = []
     warns: list[str] = []
     with open(path, "r", encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.DictReader(f))
-        header = list(rows[0].keys()) if rows else []
+        reader = csv.DictReader(f)
+        header = list(reader.fieldnames or [])
+        rows = list(reader)
 
     if header != HEADER:
         errors.append(f"表头不对：期望 {HEADER}，实际 {header}")
