@@ -1,0 +1,32 @@
+# 数据与模型大文件不进 Git
+data/raw/*
+!data/raw/README.md
+data/processed/*
+!data/processed/.gitkeep
+*.mp4
+*.avi
+*.npz
+*.npy
+*.pt
+*.pth
+*.onnx
+
+# 实验结果
+results/*
+!results/README.md
+!results/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+desktop.ini

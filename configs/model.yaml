@@ -1,0 +1,28 @@
+# 骨架模型与训练（罗绍岭维护）
+
+seed: 42
+sequence:
+  T: 32
+  normalize: hip_center
+  conf_threshold: 0.3
+skeleton:
+  joints: 17
+  in_channels: 2
+  num_classes: 2
+  model: stgcn           # stgcn | gru
+  hidden: 128
+  dropout: 0.3
+clip:
+  size: 112
+  backbone: mobilenetv3
+  temporal: mean_pool
+train:
+  batch_size: 8
+  epochs: 60
+  lr: 0.001
+  weight_decay: 0.0001
+  class_weight: balanced
+  augment: [mirror, time_scale, jitter, shift]
+eval:
+  protocol: loao         # 7 折留一异常实例
+  report: [recall_7, fp_per_10min, auroc]

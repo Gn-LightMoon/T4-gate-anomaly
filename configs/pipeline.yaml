@@ -1,0 +1,23 @@
+# 感知与事件分割参数（华科特维护）
+
+video: "../数据/8栋1层西北出入口10.221.8.25_20261204154516_20261204154834.mp4"
+fps: 25
+frame_step: 5            # 检测抽帧间隔；骨架阶段用全帧
+detector:
+  weights: yolo11n.pt
+  classes: [0]           # person
+  conf: 0.35
+tracker:
+  name: bytetrack
+  max_age: 30
+roi:                     # 1920x1080 下 [x1,y1,x2,y2]，D3 标定后填
+  gate_left: [0, 0, 0, 0]
+  gate_right: [0, 0, 0, 0]
+  rail_left: [0, 0, 0, 0]
+  rail_right: [0, 0, 0, 0]
+event:
+  min_frames: 25         # 事件最短 1 秒
+  cross_line_tolerance: 8
+door:
+  enabled: false         # 门状态为可选证据：D5 抽检 ≥ 80% 才启用，否则删掉此块
+  open_duration_min: 5   # 帧

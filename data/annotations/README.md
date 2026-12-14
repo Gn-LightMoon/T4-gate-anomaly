@@ -1,0 +1,34 @@
+# 标注文件（events.csv / split.json）
+
+字段与填写规则以方案文档「表 3 事件表字段说明」为准，D1 接口冻结后不要改字段名。
+
+## events.csv
+
+| 字段 | 取值 | 谁来填 |
+|---|---|---|
+| event_id | E001 递增 | 简俊腾 |
+| video | 视频文件名 | 简俊腾 |
+| start_frame / end_frame | 25 fps 帧号 | 标注人 |
+| door_side | left / right / both | 标注人 |
+| type | normal / climb / step_over / reach_in / unclear | 标注人 |
+| n_person | 1 / 2 / 3+ | 标注人 |
+| door_open | yes / no / unknown（默认 unknown，可选证据） | 华科特抽检 |
+| pass | yes / no（由轨迹穿线自动生成，人工核对） | 华科特生成 |
+| wait_time | 闸机前停留秒数 | 标注人 |
+| annotator / reviewer | 姓名 | 标注人 |
+| notes | 动作细节、遮挡情况 | 标注人 |
+
+## split.json
+
+- 7 条异常实例全部进 LOAO 轮换池：每次留 1 条做测试，其余 6 条 + 全部正常做训练，共 7 折。
+- 正常事件按时间块划分：前段训练、中段验证、后段测试，测试集只评一次。
+- 同一条异常实例的所有滑窗片段必须落在同一折。
+
+```json
+{
+  "loao": [
+    {"fold": 1, "test_event": "E001", "train_events": ["E002", "..."], "normal_train": ["..."], "normal_val": ["..."]}
+  ],
+  "normal_test": ["..."]
+}
+```

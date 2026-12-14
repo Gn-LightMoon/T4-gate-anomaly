@@ -1,0 +1,12 @@
+# Python 3.11，CPU 环境即可
+numpy>=1.26
+pandas>=2.1
+pillow>=10.0
+pyyaml>=6.0
+tqdm>=4.66
+opencv-python>=4.9
+ultralytics>=8.3
+
+# torch 建议按官方 CPU 源安装，避免拉 CUDA 包：
+# pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
