@@ -30,3 +30,7 @@ venv/
 Thumbs.db
 .DS_Store
 desktop.ini
+
+# 临时目录（pip / 测试）
+_tmp/
+_pip_tmp/
