@@ -1,0 +1,105 @@
+{
+  "protocol": "loao_7fold",
+  "note": "7 条异常实例轮换做测试；normal_* 待 D2 正常事件标完后填",
+  "loao": [
+    {
+      "fold": 1,
+      "test_event": "E001",
+      "train_events": [
+        "E002",
+        "E003",
+        "E004",
+        "E005",
+        "E006",
+        "E007"
+      ],
+      "normal_train": [],
+      "normal_val": []
+    },
+    {
+      "fold": 2,
+      "test_event": "E002",
+      "train_events": [
+        "E001",
+        "E003",
+        "E004",
+        "E005",
+        "E006",
+        "E007"
+      ],
+      "normal_train": [],
+      "normal_val": []
+    },
+    {
+      "fold": 3,
+      "test_event": "E003",
+      "train_events": [
+        "E001",
+        "E002",
+        "E004",
+        "E005",
+        "E006",
+        "E007"
+      ],
+      "normal_train": [],
+      "normal_val": []
+    },
+    {
+      "fold": 4,
+      "test_event": "E004",
+      "train_events": [
+        "E001",
+        "E002",
+        "E003",
+        "E005",
+        "E006",
+        "E007"
+      ],
+      "normal_train": [],
+      "normal_val": []
+    },
+    {
+      "fold": 5,
+      "test_event": "E005",
+      "train_events": [
+        "E001",
+        "E002",
+        "E003",
+        "E004",
+        "E006",
+        "E007"
+      ],
+      "normal_train": [],
+      "normal_val": []
+    },
+    {
+      "fold": 6,
+      "test_event": "E006",
+      "train_events": [
+        "E001",
+        "E002",
+        "E003",
+        "E004",
+        "E005",
+        "E007"
+      ],
+      "normal_train": [],
+      "normal_val": []
+    },
+    {
+      "fold": 7,
+      "test_event": "E007",
+      "train_events": [
+        "E001",
+        "E002",
+        "E003",
+        "E004",
+        "E005",
+        "E006"
+      ],
+      "normal_train": [],
+      "normal_val": []
+    }
+  ],
+  "normal_test": []
+}
