@@ -37,3 +37,6 @@ _pip_tmp/
 
 # ultralytics 运行配置
 .ultralytics/
+
+# D2 各人分头标注的临时文件（简俊腾合并后删）
+data/annotations/tmp/

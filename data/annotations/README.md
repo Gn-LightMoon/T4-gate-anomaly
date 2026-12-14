@@ -39,3 +39,10 @@
   "normal_test": ["..."]
 }
 ```
+
+## D2 标注工作流（避免 5 个人抢一个文件）
+
+1. 各人复制 `events_template.csv` 成 `tmp/events_<姓名>.csv`（`tmp/` 已被 `.gitignore` 忽略，不会冲突）；
+2. 只填自己负责的 40 秒片段：`event_id` 自己编号（姓名首字母 + 序号，如 `J01`），其余字段照表填；
+3. 收工前简俊腾把所有人的文件合并进 `events.csv`，统一改 `event_id` 为 `E001...`，补 `annotator/reviewer`；
+4. 合并后删除 `tmp/`，只留 `events.csv` 一个真源。
