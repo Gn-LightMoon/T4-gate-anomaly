@@ -7,6 +7,27 @@ detector:
   weights: yolo11n.pt
   classes: [0]           # person
   conf: 0.35
+  # 检测框进入跟踪前先过遮罩（src/common/masks.py），否则玻璃反射会被当成真人
+  mask_mode: center      # center = 只看框中心；overlap = 按重叠比例
+  mask_overlap: 0.5
+
+# 排除遮罩：归一化坐标（0–1），顶点按顺序连成多边形
+# 本机位左侧是一面玻璃墙，会把闸机前的人整条反射出来；右侧玻璃会反射自行车与路人。
+# 坐标由 1920x1080 逐帧量出，D3 标定后可微调，但不要把左通道 x>0.40 的区域划进来。
+exclude_masks:
+  glass_left:
+    - [0.00, 0.00]
+    - [0.36, 0.00]
+    - [0.40, 0.30]
+    - [0.40, 0.80]
+    - [0.30, 1.00]
+    - [0.00, 1.00]
+  glass_right:
+    - [0.86, 0.00]
+    - [1.00, 0.00]
+    - [1.00, 1.00]
+    - [0.88, 1.00]
+
 tracker:
   name: bytetrack
   max_age: 30
