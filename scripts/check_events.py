@@ -15,7 +15,7 @@ import sys
 
 HEADER = [
     "event_id", "video", "start_frame", "end_frame", "door_side", "type",
-    "n_person", "door_open", "pass", "wait_time", "annotator", "reviewer", "notes",
+    "n_person", "door_open", "pass", "wait_time", "annotator", "notes",
 ]
 DOOR_SIDE = {"left", "right", "both"}
 TYPE = {"normal", "climb", "step_over", "reach_in", "unclear"}

@@ -22,8 +22,10 @@
 | door_open | yes / no / unknown（默认 unknown，可选证据） | 华科特抽检 |
 | pass | yes / no（由轨迹穿线自动生成，人工核对） | 华科特生成 |
 | wait_time | 闸机前停留秒数 | 标注人 |
-| annotator / reviewer | 姓名 | 标注人 |
+| annotator | 标注人姓名 | 标注人 |
 | notes | 动作细节、遮挡情况 | 标注人 |
+
+> 复核不再单独设列：复核意见写进 `notes` 或以「复核通过」的口头结论为准，避免多一列维护成本。
 
 ## split.json
 
@@ -44,5 +46,5 @@
 
 1. 各人复制 `events_template.csv` 成 `tmp/events_<姓名>.csv`（`tmp/` 已被 `.gitignore` 忽略，不会冲突）；
 2. 只填自己负责的 40 秒片段：`event_id` 自己编号（姓名首字母 + 序号，如 `J01`），其余字段照表填；
-3. 收工前简俊腾把所有人的文件合并进 `events.csv`，统一改 `event_id` 为 `E001...`，补 `annotator/reviewer`；
+3. 收工前简俊腾把所有人的文件合并进 `events.csv`，统一改 `event_id` 为 `E001...`，补 `annotator`；
 4. 合并后删除 `tmp/`，只留 `events.csv` 一个真源。
