@@ -66,7 +66,8 @@ CPU 环境即可：骨架模型（ST-GCN / GRU）训练很快，片段模型用 
 - `src/common/masks.py`：跟踪前过滤玻璃反光区域。
 - `src/models/predict.py`：实现冻结的 `predict(event) -> dict` 接口，输出异常分数、类别、动作建议与触发证据。门状态默认不可信，需显式通过 `--door-state-reliable` 才能用于强规则。
 - `src/eval/metrics.py`：生成 LOAO 折并汇总事件级检出数与误报/10 分钟。
+- `src/demo/run_video.py` 与 `scripts/run_video_demo.py`：对完整监控视频运行预训练 YOLO11n-pose，按采样帧输出行人框、17 点姿态、JSONL 和 MP4；标注文字只用于与 `events.csv` 对照。
 - `scripts/score_events.py`：对现有事件表回放规则基线：`python scripts/score_events.py`。
 - `scripts/build_report.py` 与 `scripts/build_slides.mjs`：生成课程汇报 DOCX 和 9 页答辩 PPTX。
 
-当前正常事件标注与模型权重仍为空。规则回放不等同于深度模型实验，也不能据此声称取得 7/7 检出或给出误报率；相关结果须在补齐正常事件、骨架序列和逐折预测后写入 `results/`。
+视频 demo 使用官方预训练姿态权重，不代表在本项目数据上训练出的异常动作分类器。首次运行需联网下载 `yolo11n-pose.pt`；运行 `python scripts/run_video_demo.py`，结果写入 `results/video_demo/`，该目录被 `.gitignore` 排除。事件标注文字来自 CSV，不能当作模型动作预测。当前正常事件标注仍为空，规则回放也不等于深度模型实验；不能据此声称取得 7/7 检出或给出误报率。相关结果须在补齐正常事件、骨架序列和逐折预测后写入 `results/`。

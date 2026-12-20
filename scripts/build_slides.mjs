@@ -7,7 +7,7 @@ const { Presentation, PresentationFile } = await import(pathToFileURL(path.join(
 
 const repo = path.resolve(import.meta.dirname, '..');
 const course = path.resolve(repo, '..');
-const out = path.join(course, '报告', 'T4第8组_课程设计答辩.pptx');
+const out = path.join(course, '报告', 'T4第8组_课程设计答辩_实机推理版.pptx');
 const previewDir = path.join(repo, '.slide-preview');
 await fs.mkdir(path.dirname(out), { recursive: true });
 await fs.mkdir(previewDir, { recursive: true });
@@ -131,13 +131,20 @@ const frames=path.join(course,'数据','异常帧');
  txt(s,'不报 accuracy / F1：正例少且负例集尚不完整。',58,586,1140,35,16,navy,true);
  note(s,'评估计划按实例留一，共七折。需要注意计划和结果的差异：当前 split 文件已列七折，但 normal_train、normal_val、normal_test 都为空。没有正常事件不能测误报率，也不能声称已经完成模型对比。因此本次汇报呈现协议和缺项，不填造分数。');
 }
-// 8 — evidence and boundaries.
+// 8 — full-video model output with an explicit ground-truth label caveat.
 {
- const s=base('目前能确认的是事件结构与规则依据，模型结果仍待补齐');
- const columns=[{x:58,w:350,title:'已核实',color:teal,items:['7 条异常实例','探入 3 条：门开','翻越 4 条：门关','第 750 帧反光案例']},{x:465,w:350,title:'已实现/交付',color:navy,items:['玻璃遮罩过滤','predict(event) 规则接口','LOAO 折生成与指标汇总','事件证据可追溯输出']},{x:872,w:350,title:'待验证',color:orange,items:['正常事件标注','姿态序列与训练权重','逐折检出 / 误报结果','遮挡和夜间错例复核']}];
- columns.forEach(c=>{txt(s,c.title,c.x,172,c.w,34,19,c.color,true); box(s,c.x,215,c.w,3,c.color); c.items.forEach((t,i)=>{txt(s,'•',c.x,244+i*60,24,28,17,c.color,true); txt(s,t,c.x+28,240+i*60,c.w-32,36,15,ink);});});
- txt(s,'报告与代码明确区分“观察到的证据”与“模型泛化指标”。',58,555,1120,44,18,navy,true);
- note(s,'这一页是答辩时的可信度边界。已核实的是数据现象，已实现的是代码交付，待验证项需要后续有正常样本、姿态文件、训练权重后运行。同一项目不把标注样本数误写成检出率。');
+ const s=base('真实视频推理已输出行人框和 17 点姿态');
+ txt(s,'输入 198 秒原视频 · 495 帧实际推理 · 原时长输出 198 秒',58,132,1140,32,15,muted);
+ const output=path.join(repo,'results','video_demo','snapshots','E005.jpg');
+ await addImage(s,output,58,177,700,394);
+ txt(s,'累计结果',804,178,360,34,17,teal,true);
+ txt(s,'2,110',804,230,190,48,25,navy,true); txt(s,'原始检测框',1005,240,195,30,14,muted);
+ txt(s,'1,577',804,301,190,48,25,teal,true); txt(s,'遮罩后保留框',1005,311,195,30,14,muted);
+ txt(s,'模型',804,383,100,25,13,muted,true); txt(s,'官方预训练 YOLO11n-pose',804,411,392,31,15,navy,true);
+ txt(s,'图中姿态框/关键点来自模型推理。',804,466,385,28,13,ink);
+ txt(s,'事件文字来自 events.csv 人工标注，\n不是动作分类器的预测。',804,499,400,53,13,red,true);
+ txt(s,'当前未在本项目数据上训练异常动作分类器，累计框数不代表识别准确率。',58,596,1160,32,13,muted);
+ note(s,'这是程序实际读取完整 198 秒视频后的模型输出截图。YOLO11n-pose 是官方预训练姿态模型，不是本项目训练的异常动作分类器。数字是 495 张采样帧上的检测框累计数，经过玻璃遮罩前后分别 2110 和 1577，不是独立人数，也不是准确率。图上的 E005 climb right 文字来自人工事件标注 CSV，只用于对照。');
 }
 // 9 — close and contribution.
 {
