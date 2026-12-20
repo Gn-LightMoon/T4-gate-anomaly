@@ -67,6 +67,7 @@ CPU 环境即可：骨架模型（ST-GCN / GRU）训练很快，片段模型用 
 - `src/models/predict.py`：实现冻结的 `predict(event) -> dict` 接口，输出异常分数、类别、动作建议与触发证据。门状态默认不可信，需显式通过 `--door-state-reliable` 才能用于强规则。
 - `src/eval/metrics.py`：生成 LOAO 折并汇总事件级检出数与误报/10 分钟。
 - `src/demo/run_video.py` 与 `scripts/run_video_demo.py`：对完整监控视频运行预训练 YOLO11n-pose，按采样帧输出行人框、17 点姿态、JSONL 和 MP4；标注文字只用于与 `events.csv` 对照。
+- `scripts/propose_normal_candidates.py`：从姿态推理结果生成可能的过门候选供人工复核；候选不会自动进入训练标注。
 - `scripts/score_events.py`：对现有事件表回放规则基线：`python scripts/score_events.py`。
 - `scripts/build_report.py` 与 `scripts/build_slides.mjs`：生成课程汇报 DOCX 和 9 页答辩 PPTX。
 
