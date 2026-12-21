@@ -162,17 +162,9 @@ def build():
             ("覃昀哲", "标注工具、规则与演示、PPT 与答辩")]
     for i, (name, duty) in enumerate(team):
         y = 1.72 + i * 0.72
-        rect(s, 0.62, y, 7.5, 0.58, fill=(PALE if i % 2 == 0 else "FFFFFF"))
+        rect(s, 0.62, y, 12.1, 0.58, fill=(PALE if i % 2 == 0 else "FFFFFF"))
         text(s, name, 0.86, y + 0.1, 1.4, 0.38, 14, NAVY, True)
-        text(s, duty, 2.35, y + 0.11, 5.6, 0.36, 12.5, INK)
-    rect(s, 8.55, 1.72, 4.2, 3.5, fill=NAVY)
-    text(s, "答辩分工", 8.85, 1.95, 3.6, 0.4, 17, AQUA, True)
-    text(s, "简俊腾：实例与 LOAO 设计\n"
-            "华科特：检测 / 遮罩 / 骨架\n"
-            "罗绍岭：GRU 模型\n"
-            "韩朴：指标与误差分析\n"
-            "覃昀哲：规则与演示",
-         8.85, 2.5, 3.75, 2.3, 12, WHITE, line_spacing=1.35)
+        text(s, duty, 2.35, y + 0.11, 9.8, 0.36, 12.5, INK)
     text(s, "每人主责一个模块，同时参与数据标注、报告与答辩准备。", 0.62, 5.62, 12.0, 0.34, 12.5, MUTED)
     add_notes(s, "【约 30 秒】分工：简俊腾负责数据与统稿，华科特负责检测、遮罩与骨架，罗绍岭负责骨架 GRU 模型，"
                  "韩朴负责 LOAO 评估，覃昀哲负责规则、演示与 PPT；每个人主责一个模块，也参与标注和报告。")
