@@ -11,10 +11,14 @@ data/processed/*
 *.pth
 *.onnx
 
-# 实验结果
+# 实验结果（保留小的指标文件，视频/权重不进库）
 results/*
 !results/README.md
 !results/.gitkeep
+!results/loao_skeleton_gru/
+!results/rule_baseline/
+!results/skeleton_dataset_summary.json
+results/video_demo/
 
 # Python
 __pycache__/

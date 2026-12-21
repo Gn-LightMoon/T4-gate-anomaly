@@ -69,6 +69,16 @@ CPU 环境即可：骨架模型（ST-GCN / GRU）训练很快，片段模型用 
 - `src/demo/run_video.py` 与 `scripts/run_video_demo.py`：对完整监控视频运行预训练 YOLO11n-pose，按采样帧输出行人框、17 点姿态、JSONL 和 MP4；标注文字只用于与 `events.csv` 对照。
 - `scripts/propose_normal_candidates.py`：从姿态推理结果生成可能的过门候选供人工复核；候选不会自动进入训练标注。
 - `scripts/score_events.py`：对现有事件表回放规则基线：`python scripts/score_events.py`。
-- `scripts/build_report.py` 与 `scripts/build_slides.mjs`：生成课程汇报 DOCX 和 9 页答辩 PPTX。
+- `scripts/build_report.py` 与 `scripts/build_slides.py`：生成课程汇报 DOCX 和 10 页答辩 PPTX（`build_slides.mjs` 是旧版 Node 脚本，依赖内部模块，本机用 Python 版）。
+- `scripts/build_skeleton_dataset.py`：从姿态 JSONL 生成每个事件的 32 帧骨架序列（`data/processed/skeletons/*.npz`）。
+- `scripts/train_skeleton_loao.py`：骨架 GRU 的 7 折 LOAO 训练与评估，输出 `results/loao_skeleton_gru/`。
+- `scripts/eval_rule_baseline.py`：规则基线的两种设置评估，输出 `results/rule_baseline/`。
 
-视频 demo 使用官方预训练姿态权重，不代表在本项目数据上训练出的异常动作分类器。首次运行需联网下载 `yolo11n-pose.pt`；运行 `python scripts/run_video_demo.py`，结果写入 `results/video_demo/`，该目录被 `.gitignore` 排除。事件标注文字来自 CSV，不能当作模型动作预测。当前正常事件标注仍为空，规则回放也不等于深度模型实验；不能据此声称取得 7/7 检出或给出误报率。相关结果须在补齐正常事件、骨架序列和逐折预测后写入 `results/`。
+## 已完成的实验结果
+
+- 标注：7 条异常 + 14 条正常事件（正常事件由姿态候选穿线 + 抽帧拼图复核得到）。
+- 骨架 GRU（LOAO 7 折，固定阈值 0.5）：异常检出 5/7，28 次正常测试 0 误报；漏检 E003、E007。
+- 规则基线：默认（不信任门状态）0/7；启用门状态证据 4/7；两者并集 6/7，0 误报。
+- 详见 `results/loao_skeleton_gru/metrics.json`、`results/rule_baseline/metrics.json` 与 `docs/课程设计汇报稿.md`。
+
+视频 demo 使用官方预训练姿态权重，不代表在本项目数据上训练出的异常动作分类器。首次运行需联网下载 `yolo11n-pose.pt`；运行 `python scripts/run_video_demo.py`，结果写入 `results/video_demo/`，该目录被 `.gitignore` 排除。事件标注文字来自 CSV，不能当作模型动作预测。正常事件只有 14 条、异常只有 7 条，结果方差大，不能据此声称部署效果。
