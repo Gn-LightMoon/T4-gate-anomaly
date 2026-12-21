@@ -1,0 +1,64 @@
+{
+  "experiment": "loao_skeleton_gru",
+  "protocol": "LOAO 7-fold, fixed threshold=0.5",
+  "seed": 42,
+  "positive_events": 7,
+  "detected_positive_events": 5,
+  "recall_count": "5/7",
+  "normal_test_evaluations": 28,
+  "false_alarms": 0,
+  "normal_test_duration_seconds_per_fold": 8.0,
+  "fp_per_10min": 0.0,
+  "per_event": [
+    {
+      "event_id": "E001",
+      "truth": "abnormal",
+      "fold": 1,
+      "score": 0.9997,
+      "predict": "abnormal"
+    },
+    {
+      "event_id": "E002",
+      "truth": "abnormal",
+      "fold": 2,
+      "score": 0.6662,
+      "predict": "abnormal"
+    },
+    {
+      "event_id": "E003",
+      "truth": "abnormal",
+      "fold": 3,
+      "score": 0.0024,
+      "predict": "normal"
+    },
+    {
+      "event_id": "E004",
+      "truth": "abnormal",
+      "fold": 4,
+      "score": 0.9996,
+      "predict": "abnormal"
+    },
+    {
+      "event_id": "E005",
+      "truth": "abnormal",
+      "fold": 5,
+      "score": 0.9997,
+      "predict": "abnormal"
+    },
+    {
+      "event_id": "E006",
+      "truth": "abnormal",
+      "fold": 6,
+      "score": 0.9993,
+      "predict": "abnormal"
+    },
+    {
+      "event_id": "E007",
+      "truth": "abnormal",
+      "fold": 7,
+      "score": 0.0027,
+      "predict": "normal"
+    }
+  ],
+  "note": "样本极少，正常事件来自姿态候选自动复核；结果仅供课程设计内部对比，不代表部署效果。"
+}
